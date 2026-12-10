@@ -1,4 +1,4 @@
-:root{color-scheme:dark;--surface:#111c2b;--panel:#192a40;--paper:#101722;--ink:#f4f1eb;--muted:#c0c7d0;--line:#3c495b;--accent:#c88960}
+:root{color-scheme:dark;--surface:#111c2b;--panel:#192a40;--paper:#101722;--calendar-surface:#141414;--ink:#f4f1eb;--muted:#c0c7d0;--line:#3c495b;--accent:#c88960}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:96px}
 body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.65 "Segoe UI",Arial,sans-serif}
@@ -35,7 +35,7 @@ h2{font-size:clamp(38px,4vw,64px);line-height:1.08;letter-spacing:-.045em;margin
 dl,ol{margin:26px 0 0;padding:0}
 dt,li{border-top:1px solid var(--line);padding-top:17px}dt,strong{font-weight:650}dt{font-size:21px}
 dd{margin:2px 0 16px}li{list-style-position:inside;padding-bottom:16px}li strong{color:var(--ink);margin-right:8px}li::marker{color:var(--accent)}
-#takvim{border-top:1px solid var(--line)}.notice{padding:20px 24px;border-left:3px solid var(--accent)}.notice p{margin-top:4px}
+.notice{padding:20px 24px;border-left:3px solid var(--accent)}.notice p{margin-top:4px}
 footer .split{padding-bottom:55px}.foot{border-top:1px solid #667176;padding-block:20px;font-size:14px}.email{font-size:clamp(21px,2.4vw,35px);border-bottom:1px solid #87938e}
 @media(max-width:800px){.hero{gap:4%;grid-template-columns:1.25fr 1fr}h1{font-size:clamp(39px,6.5vw,54px)}}
 @media(max-width:620px){.bar{flex-wrap:wrap;padding-block:12px;gap:6px}.brand{font-size:18px}.brand img{width:42px}nav{width:100%;justify-content:space-between;font-size:14px}nav a{padding:5px 0}.hero{grid-template-columns:1fr;gap:23px}.hero{padding-block:40px}h1{font-size:clamp(45px,10vw,63px)}figure{aspect-ratio:1.8;margin-top:10px;padding:20px 24px}.plate{min-height:0}.plate img{width:auto;height:100%;max-height:120px;max-width:82%;object-fit:contain}.split{padding-block:44px}.actions{margin-top:22px}}
@@ -470,11 +470,9 @@ header nav a[aria-current="location"]{color:var(--accent);text-decoration:underl
 #ekip.ivory-section { padding-bottom: clamp(28px, 5vw, 64px); }
 #mentor.ivory-section { border-top: 0; padding-top: 0; }
 #takvim {
-  --calendar-surface: #17191d;
-  background: linear-gradient(to bottom, var(--paper), var(--calendar-surface) 90px,
-    var(--calendar-surface) calc(100% - 60px), #070a0e);
+  background: linear-gradient(to bottom, var(--calendar-surface) calc(100% - 60px), #070a0e);
 }
-#takvim .cal-live iframe { background: #141414; }
+#takvim .cal-live iframe { background: var(--calendar-surface); }
 
 .ivory-band {
   --fade: clamp(80px, 11vw, 172px);
@@ -484,7 +482,7 @@ header nav a[aria-current="location"]{color:var(--accent);text-decoration:underl
     #f4f1eb calc(100% - var(--fade)), #78808a calc(100% - var(--fade) * .52), var(--after));
 }
 .ivory-about { --before: var(--paper); --after: var(--surface); }
-.ivory-team { --before: #101929; --after: #101722; }
+.ivory-team { --before: #101929; --after: var(--calendar-surface); }
 .ivory-team .bio h3 { color: var(--ink); font-weight: 600; }
 
 @media (prefers-reduced-motion: no-preference) {
