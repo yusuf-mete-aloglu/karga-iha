@@ -1,5 +1,6 @@
 function showPublicCalendar(address) {
-  if (!address) return;
+  const calendar = document.getElementById("calendar");
+  if (!address || !calendar) return;
   let url;
   try { url = new URL(address); } catch { return; }
   if (url.origin !== "https://calendar.google.com" || url.pathname !== "/calendar/embed" || !url.searchParams.get("src")) return;
@@ -18,7 +19,7 @@ function showPublicCalendar(address) {
   frame.title = "Karga İHA herkese açık etkinlikleri";
   frame.loading = "lazy";
   frame.referrerPolicy = "no-referrer";
-  document.getElementById("calendar").replaceChildren(frame, link);
+  calendar.replaceChildren(frame, link);
   link.innerHTML = 'Herkese açık takım takvimini aç <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 18 18 6m-8 0h8v8"/></svg>';
 
 }
@@ -58,7 +59,7 @@ if (!lightMotion && !reducedMotion.matches && "IntersectionObserver" in window) 
     }
   }, { threshold: [0, .12] });
 
-  const targets = "main section h2, .split p, .work-card, .explore-card, .project-photo, .project-copy, .split li:not(.workflow li), .person .bio, #mentor h3, .meet, footer .socials";
+  const targets = "main section h2, .split p, .work-card, .explore-card, .project-photo, .project-copy, .split li:not(.workflow li), .person .bio, #mentor h3, footer .socials";
   document.querySelectorAll(targets).forEach(target => reveals.observe(target));
 }
 
