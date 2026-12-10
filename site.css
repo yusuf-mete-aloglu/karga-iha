@@ -796,3 +796,4 @@ html.motion-light { scroll-behavior: auto; }
   opacity: .55;
   cursor: default;
 }
+#takvim h2 { color: #fff; text-align: center; margin-bottom: clamp(20px, 4vw, 42px); }
