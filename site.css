@@ -798,12 +798,14 @@ html.motion-light { scroll-behavior: auto; }
 }
 #takvim h2 { color: #fff; text-align: center; margin-bottom: clamp(20px, 4vw, 42px); }
 
-/* Keep the slogan and emblem together at a comfortable reading scale. */
+/* Fill the opening viewport below the sticky header. */
 .hero.horizon {
+  --landing-header-height: 81px;
   width: min(1100px, 89%);
-  min-height: 0;
+  min-height: calc(100dvh - var(--landing-header-height));
   grid-template-columns: minmax(0, 1fr);
-  grid-template-rows: auto auto;
+  grid-template-rows: auto auto auto;
+  align-content: center;
   gap: clamp(12px, 2vw, 26px);
   padding-block: clamp(42px, 6vw, 86px) clamp(42px, 6vw, 80px);
   overflow: hidden;
@@ -826,10 +828,51 @@ html.motion-light { scroll-behavior: auto; }
 }
 @media (max-width: 650px) {
   .hero.horizon {
+    --landing-header-height: 100px;
     width: calc(100% - 32px);
     gap: 12px;
     padding-block: 32px 40px;
   }
   .hero.horizon h1 { font-size: clamp(30px, 8vw, 50px); }
   .hero.horizon .plate { width: min(78%, 360px); }
+}
+
+@media (max-height: 520px) {
+  .hero.horizon { padding-block: 16px; gap: 8px; }
+  .hero.horizon h1 { font-size: clamp(28px, 8svh, 52px); }
+  .hero.horizon .plate { max-width: 55svh; }
+}
+
+.hero-actions {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  justify-self: center;
+  width: min(100%, 352px);
+  gap: clamp(8px, 2vw, 12px);
+}
+.hero-actions .btn {
+  min-height: 48px;
+  justify-content: center;
+  padding: 10px clamp(8px, 2vw, 20px);
+  border: 1px solid #68778b;
+  border-radius: 12px;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 5px 16px #05091155, inset 0 1px #ffffff0d;
+  font-size: 14px;
+  line-height: 1.4;
+  text-align: center;
+}
+.hero-actions .btn:is(:hover, :focus-visible) {
+  background: var(--surface);
+  border-color: var(--accent);
+  text-decoration: none;
+}
+@media (max-width: 360px) {
+  .hero-actions .btn { font-size: 13px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero-actions .btn { transition: background-color .2s ease, border-color .2s ease; }
 }
