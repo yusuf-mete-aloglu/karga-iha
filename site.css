@@ -798,42 +798,38 @@ html.motion-light { scroll-behavior: auto; }
 }
 #takvim h2 { color: #fff; text-align: center; margin-bottom: clamp(20px, 4vw, 42px); }
 
-
-/* A single, responsive emblem fills the opening viewport. */
+/* Keep the slogan and emblem together at a comfortable reading scale. */
 .hero.horizon {
-  width: 100%;
-  display: grid;
-  place-items: center;
+  width: min(1100px, 89%);
+  min-height: 0;
   grid-template-columns: minmax(0, 1fr);
-  grid-template-rows: auto;
-  min-height: calc(100vh - 80px);
-  min-height: calc(100svh - 80px);
-  padding: clamp(20px, 4vw, 72px);
+  grid-template-rows: auto auto;
+  gap: clamp(12px, 2vw, 26px);
+  padding-block: clamp(42px, 6vw, 86px) clamp(42px, 6vw, 80px);
   overflow: hidden;
 }
-.hero.horizon::before {
-  inset: 0;
-  background: radial-gradient(ellipse at center, #264366 0%, #172941 35%, transparent 72%);
+.hero.horizon .intro { text-align: center; }
+.hero.horizon h1 {
+  font-size: clamp(34px, 5.7vw, 78px);
+  line-height: 1.04;
 }
 .hero.horizon .plate {
-  width: min(90vw, calc((100svh - 160px) * 2.27), 1600px);
+  width: min(65%, 660px, calc(34svh * 2.27));
   min-height: 0;
-  display: grid;
-  place-items: center;
+  margin-inline: auto;
 }
 .hero.horizon .plate img {
   display: block;
   width: 100%;
-  max-width: none;
+  max-width: 100%;
   height: auto;
 }
 @media (max-width: 650px) {
   .hero.horizon {
-    min-height: calc(100vh - 100px);
-    min-height: calc(100svh - 100px);
+    width: calc(100% - 32px);
+    gap: 12px;
+    padding-block: 32px 40px;
   }
-  .hero.horizon .plate { width: 94vw; max-width: 100%; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .hero.horizon .plate img { animation: none; }
+  .hero.horizon h1 { font-size: clamp(30px, 8vw, 50px); }
+  .hero.horizon .plate { width: min(78%, 360px); }
 }

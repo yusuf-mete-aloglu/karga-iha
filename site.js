@@ -147,7 +147,11 @@ function playOpening() {
   mark.alt = "";
   mark.width = 1192;
   mark.height = 525;
-  scene.append(mark);
+  const name = document.createElement("strong");
+  name.textContent = "KARGA İHA";
+  const motto = document.createElement("p");
+  motto.textContent = document.querySelector(".hero h1").innerText.replace(/\s+/g, " ").trim();
+  scene.append(mark, name, motto);
   opening.append(scene);
 
   function close() {
