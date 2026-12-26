@@ -807,11 +807,9 @@ header .apply,.hero-actions .btn,.brochure {
   translate:0 -2px; box-shadow:0 6px 16px #03091238, inset 0 1px #ffffff40;
 }
 :is(header .apply,.hero-actions .btn,.brochure):active { translate:0 1px; box-shadow:none }
-.opening-active .hero.horizon .plate img { animation: landing-reveal 3000ms linear both }
-@keyframes landing-reveal {
-  0%, 94% { opacity:0 }
-  100% { opacity:1 }
-}
+.opening-active .hero.horizon { z-index:20 }
+.opening-active .hero.horizon .plate { z-index:2 }
+.opening-active .hero.horizon .plate img { position:relative; z-index:21; will-change:transform }
 @media (prefers-reduced-motion: no-preference) {
   .flight-opening {
     position: fixed;
@@ -857,11 +855,9 @@ header .apply,.hero-actions .btn,.brochure {
     justify-items: center;
     text-align: center;
   }
-  .flight-scene img {
+  .flight-slot {
     width: min(73vw, 650px, 90svh);
-    height: auto;
-    filter: drop-shadow(0 20px 34px #030811cf);
-    animation: flight-mark 3000ms cubic-bezier(.36,0,.36,1) both;
+    aspect-ratio: 1192 / 525;
   }
   .flight-scene strong {
     margin-top: clamp(24px, 4.5vh, 52px);
@@ -881,7 +877,7 @@ header .apply,.hero-actions .btn,.brochure {
 }
 @media (prefers-reduced-motion: reduce) { .flight-opening { display: none; } }
 @keyframes flight-open {
-  0%, 62% { opacity: 1; }
+  0%, 43% { opacity: 1; }
   100% { opacity: 0; }
 }
 @keyframes flight-dawn {
@@ -893,13 +889,6 @@ header .apply,.hero-actions .btn,.brochure {
   0% { opacity: 0; transform: scaleX(.02); }
   32%, 55% { opacity: .9; }
   100% { opacity: .18; transform: scaleX(1); }
-}
-@keyframes flight-mark {
-  0%, 17% { opacity: 0; transform: translateY(18px) scale(.88); }
-  48%, 57% { opacity: 1; transform: translate(0, 0) scale(1); }
-  94%, 100% { transform: translate(var(--mark-x, 0px), var(--mark-y, 0px)) scale(var(--mark-scale, 1)); }
-  94% { opacity:1; animation-timing-function:linear }
-  100% { opacity:0 }
 }
 @keyframes flight-title {
   0%, 47% { opacity: 0; transform: translateY(16px); }

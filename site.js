@@ -152,64 +152,47 @@ function playOpening() {
   const scene = document.createElement("div");
   scene.className = "flight-scene";
   scene.setAttribute("aria-hidden", "true");
-  const mark = document.createElement("img");
-  mark.src = "assets/karga-acik.webp";
-  mark.alt = "";
-  mark.width = 1192;
-  mark.height = 525;
+  const mark = document.querySelector(".hero .plate img");
+  const slot = document.createElement("div");
+  slot.className = "flight-slot";
   const name = document.createElement("strong");
   name.textContent = "KARGA İHA";
   const motto = document.createElement("p");
   motto.textContent = document.querySelector(".hero h1").innerText.replace(/\s+/g, " ").trim();
-  scene.append(mark, name, motto);
+  scene.append(slot, name, motto);
   const sky = document.createElement("div");
   sky.className = "flight-sky";
   opening.append(sky, scene);
 
+  root.classList.add("opening-active");
+  root.classList.remove("opening-pending");
+  mark.parentElement.append(opening);
+
+  // Move the actual landing image from the title scene to its normal layout.
+  const start = slot.getBoundingClientRect();
+  const end = mark.getBoundingClientRect();
+  const x = start.left + start.width / 2 - end.left - end.width / 2;
+  const y = start.top + start.height / 2 - end.top - end.height / 2;
+  const scale = start.width / end.width;
+  const flight = mark.animate([
+    { offset: 0, opacity: 0, transform: `translate(${x}px, ${y + 12}px) scale(${scale * .93})`, easing: "ease-out" },
+    { offset: .34, opacity: 1, transform: `translate(${x}px, ${y}px) scale(${scale})`, easing: "cubic-bezier(.36,0,.64,1)" },
+    { offset: 1, opacity: 1, transform: "translate(0px, 0px) scale(1)" }
+  ], { duration: 3000, fill: "both" });
+
   function close() {
-    clearTimeout(timeout);
-    observer.disconnect();
-    window.removeEventListener("resize", alignMark);
-    window.removeEventListener("scroll", close);
-    reducedMotion.removeEventListener("change", close);
+    flight.cancel();
+    opening.remove();
     root.classList.remove("opening-active");
     document.removeEventListener("keydown", onKeyDown);
-    root.classList.remove("opening-pending");
-    opening.remove();
+    reducedMotion.removeEventListener("change", close);
   }
   function onKeyDown(event) {
     if (event.key === "Escape" || event.key === "Tab") close();
   }
+  flight.onfinish = close;
   document.addEventListener("keydown", onKeyDown);
-  mark.addEventListener("animationend", close);
-  root.classList.add("opening-active");
-  root.classList.remove("opening-pending");
-  document.body.prepend(opening);
-
-  const heroMark = document.querySelector(".hero .plate img");
-  const observer = new ResizeObserver(alignMark);
-  observer.observe(heroMark);
-  observer.observe(scene);
-  function alignMark() {
-    const hero = heroMark.getBoundingClientRect();
-    const box = scene.getBoundingClientRect();
-    const style = getComputedStyle(mark);
-    const width = parseFloat(style.width);
-    const height = parseFloat(style.height);
-    if (!width || !height) return;
-    const x = hero.left + hero.width / 2 - box.left - box.width / 2;
-    const y = hero.top + hero.height / 2 - box.top - height / 2;
-    opening.style.setProperty("--mark-x", x + "px");
-    opening.style.setProperty("--mark-y", y + "px");
-    opening.style.setProperty("--mark-scale", hero.width / width);
-  }
-  alignMark();
-  // Fonts can change the height of the slogan and move the hero emblem.
-  document.fonts.ready.then(() => { if (opening.isConnected) alignMark(); });
-  window.addEventListener("resize", alignMark);
-  window.addEventListener("scroll", close, { passive:true });
   reducedMotion.addEventListener("change", close);
-  const timeout = setTimeout(close, 3250);
 }
 
 playOpening();
