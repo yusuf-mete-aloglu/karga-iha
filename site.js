@@ -26,7 +26,7 @@ function showPublicCalendar(address) {
 showPublicCalendar(window.kargaTakvimAdresi);
 
 const lightMotion = document.documentElement.classList.contains("motion-light");
-if (!lightMotion && window.Lenis) {
+if (!lightMotion && !matchMedia("(prefers-reduced-motion: reduce)").matches && window.Lenis) {
   new window.Lenis({
     autoRaf: true,
     smoothWheel: true,
@@ -53,8 +53,8 @@ if (!lightMotion && !reducedMotion.matches && "IntersectionObserver" in window) 
       played.add(target);
       const distance = target.matches("h2") ? 34 : 20;
       target.animate(
-        [{ opacity: 0.25, translate: "0 " + distance + "px" }, { opacity: 1, translate: "0 0" }],
-        { duration: 720, delay: Math.min(index++, 4) * 65, easing: "cubic-bezier(.2,.75,.25,1)", fill: "backwards" }
+        [{ opacity: 0.8, translate: "0 " + distance + "px" }, { opacity: 1, translate: "0 0" }],
+        { duration: 280, delay: Math.min(index++, 4) * 25, easing: "cubic-bezier(.2,.75,.25,1)", fill: "backwards" }
       );
     }
   }, { threshold: [0, .12] });
@@ -123,83 +123,11 @@ window.addEventListener("resize", scheduleScrollIndicators);
 stickyWorkflow.addEventListener("change", scheduleScrollIndicators);
 scheduleScrollIndicators();
 
-function playOpening() {
-  const root = document.documentElement;
-  if (!root.classList.contains("opening-pending")) return;
-  if (reducedMotion.matches) {
-    root.classList.remove("opening-pending");
-    return;
-  }
-  try {
-    sessionStorage.setItem("karga-cinematic-seen", "1");
-  } catch {
-    root.classList.remove("opening-pending");
-    return;
-  }
-
-  const opening = document.createElement("div");
-  opening.className = "flight-opening";
-  const scene = document.createElement("div");
-  scene.className = "flight-scene";
-  scene.setAttribute("aria-hidden", "true");
-  const mark = document.createElement("img");
-  mark.src = "assets/karga-acik.webp";
-  mark.alt = "";
-  mark.width = 1192;
-  mark.height = 525;
-  const name = document.createElement("strong");
-  name.textContent = "KARGA İHA";
-  const motto = document.createElement("p");
-  motto.textContent = document.querySelector(".hero h1").innerText.replace(/\s+/g, " ").trim();
-  scene.append(mark, name, motto);
-  opening.append(scene);
-
-  function close() {
-    clearTimeout(timeout);
-    clearTimeout(revealTimer);
-    clearTimeout(alignmentTimer);
-    document.removeEventListener("keydown", onKeyDown);
-    root.classList.remove("opening-pending");
-    opening.remove();
-  }
-  function onKeyDown(event) {
-    if (event.key === "Escape") close();
-  }
-  document.addEventListener("keydown", onKeyDown);
-  opening.addEventListener("animationend", event => {
-    if (event.target === opening && !event.pseudoElement) close();
-  });
-  root.classList.add("has-played-opening");
-  document.body.prepend(opening);
-
-  const heroMark = document.querySelector(".hero .plate img");
-  function alignMark() {
-    const stage = opening.getBoundingClientRect();
-    const hero = heroMark.getBoundingClientRect();
-    const width = mark.offsetWidth;
-    const height = mark.offsetHeight;
-    if (!width || !height) return;
-    const x = hero.left + hero.width / 2 - stage.left - mark.offsetLeft - width / 2;
-    const y = hero.top + hero.height / 2 - stage.top - mark.offsetTop - height / 2;
-    opening.style.setProperty("--mark-x", x + "px");
-    opening.style.setProperty("--mark-y", y + "px");
-    opening.style.setProperty("--mark-scale", hero.width / width);
-  }
-  alignMark();
-  // Fonts can change the height of the slogan and move the hero emblem.
-  const alignmentTimer = setTimeout(alignMark, 2800);
-  const revealTimer = setTimeout(() => root.classList.remove("opening-pending"), 3200);
-  const timeout = setTimeout(close, 4550);
-}
-
-playOpening();
-
 const emblemStage = document.querySelector(".horizon .plate");
 const emblemMotion = matchMedia("(prefers-reduced-motion: no-preference)");
 if (emblemStage) {
   emblemStage.addEventListener("pointermove", event => {
-    if (lightMotion || !emblemMotion.matches || event.pointerType !== "mouse"
-      || document.querySelector(".flight-opening")) return;
+    if (lightMotion || !emblemMotion.matches || event.pointerType !== "mouse") return;
     const rect = emblemStage.getBoundingClientRect();
     const x = (event.clientX - rect.left) / rect.width - .5;
     const y = (event.clientY - rect.top) / rect.height - .5;
@@ -219,3 +147,22 @@ if (emblemStage) {
   emblemStage.addEventListener("pointercancel", resetEmblem);
   emblemMotion.addEventListener("change", resetEmblem);
 }
+const toggle = document.querySelector(".toggle");
+const navigation = document.getElementById("navigation");
+function setMenu(open) {
+  toggle.setAttribute("aria-expanded", String(open));
+}
+toggle.addEventListener("click", () => setMenu(toggle.getAttribute("aria-expanded") !== "true"));
+document.addEventListener("click", event => {
+  if (!toggle.contains(event.target)) setMenu(false);
+});
+document.addEventListener("focusin", event => {
+  if (!navigation.contains(event.target) && event.target !== toggle) setMenu(false);
+});
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape" && toggle.getAttribute("aria-expanded") === "true") {
+    setMenu(false);
+    toggle.focus();
+  }
+});
+matchMedia("(max-width: 1000px)").addEventListener("change", () => setMenu(false));

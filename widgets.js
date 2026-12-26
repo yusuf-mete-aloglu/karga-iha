@@ -52,7 +52,7 @@ function movePair(direction) {
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
   animation = track.animate(
     [{ transform: "translateX(0px)" }, { transform: `translateX(${people.scrollLeft - to}px)` }],
-    { duration: reducedMotion ? 320 : 720, easing: "cubic-bezier(.45, 0, .25, 1)", fill: "forwards" }
+    { duration: reducedMotion || document.documentElement.classList.contains("motion-light") ? 0 : 380, easing: "cubic-bezier(.45, 0, .25, 1)", fill: "forwards" }
   );
   animation.onfinish = finishSlide;
 }
