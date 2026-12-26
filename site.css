@@ -704,6 +704,24 @@ html.motion-light { scroll-behavior: auto; }
 /* Navigation */
 :root { --teal:#74ded0; --accent:#e5a478; --section-radius:16px; scroll-padding-top:78px }
 header { background:#0e1622ed; backdrop-filter:blur(14px); border-color:#ffffff1c }
+header.on-ivory {
+  --ink:#151d28;
+  --paper:#f4f1eb;
+  --line:#c8c6bf;
+  --teal:#086760;
+  color:var(--ink);
+  background:#f4f1ebed;
+  border-color:#10172220;
+  color-scheme:light;
+}
+header.on-ivory .brand img { filter:brightness(.23) saturate(1.6) }
+header.on-ivory nav a:is(:hover,[aria-current]) { background:#08676012 }
+header.on-ivory .apply { background:var(--teal); color:white }
+header.on-ivory .apply:hover { background:#074e49 }
+@media (prefers-reduced-motion:no-preference) {
+  html:not(.motion-light) header { transition:background-color .24s, color .24s, border-color .24s }
+  html:not(.motion-light) header .brand img { transition:filter .24s }
+}
 header .bar { display:flex; min-height:68px; padding:0; gap:clamp(16px,3vw,48px); flex-wrap:nowrap; justify-content:start }
 header .brand { font-size:17px; white-space:nowrap }
 header nav { gap:clamp(16px,2vw,32px); font-size:14px }

@@ -101,11 +101,21 @@ function updateWorkflow() {
   workflowSteps.forEach((step, index) => step.classList.toggle("is-current", index === active));
 }
 
+const siteHeader = document.querySelector("header");
+const ivoryBands = [...document.querySelectorAll(".ivory-band")];
+
 function updateScrollIndicators() {
   scrollFrame = 0;
   updateWorkflow();
   const height = document.documentElement.scrollHeight - window.innerHeight;
   progress.style.setProperty("--reading-progress", height > 0 ? Math.min(1, Math.max(0, window.scrollY / height)) : 0);
+  const headerEdge = siteHeader.offsetHeight;
+  const onIvory = ivoryBands.some(band => {
+    const { top, bottom } = band.getBoundingClientRect();
+    const halfFade = parseFloat(getComputedStyle(band).paddingTop) / 2;
+    return top + halfFade <= headerEdge && bottom - halfFade >= headerEdge;
+  });
+  siteHeader.classList.toggle("on-ivory", onIvory);
   const line = Math.max(window.innerHeight * .33, progress.getBoundingClientRect().bottom + 24);
   const visible = menuSections.findLast(({ section }) => section.getBoundingClientRect().top <= line)?.link;
   if (visible === currentLink) return;
