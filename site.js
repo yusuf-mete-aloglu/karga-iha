@@ -158,6 +158,7 @@ function playOpening() {
 
   function close() {
     clearTimeout(timeout);
+    observer.disconnect();
     window.removeEventListener("resize", alignMark);
     window.removeEventListener("scroll", close);
     reducedMotion.removeEventListener("change", close);
@@ -176,14 +177,18 @@ function playOpening() {
   document.body.prepend(opening);
 
   const heroMark = document.querySelector(".hero .plate img");
+  const observer = new ResizeObserver(alignMark);
+  observer.observe(heroMark);
+  observer.observe(scene);
   function alignMark() {
-    const stage = opening.getBoundingClientRect();
     const hero = heroMark.getBoundingClientRect();
-    const width = mark.offsetWidth;
-    const height = mark.offsetHeight;
+    const box = scene.getBoundingClientRect();
+    const style = getComputedStyle(mark);
+    const width = parseFloat(style.width);
+    const height = parseFloat(style.height);
     if (!width || !height) return;
-    const x = hero.left + hero.width / 2 - stage.left - mark.offsetLeft - width / 2;
-    const y = hero.top + hero.height / 2 - stage.top - mark.offsetTop - height / 2;
+    const x = hero.left + hero.width / 2 - box.left - box.width / 2;
+    const y = hero.top + hero.height / 2 - box.top - height / 2;
     opening.style.setProperty("--mark-x", x + "px");
     opening.style.setProperty("--mark-y", y + "px");
     opening.style.setProperty("--mark-scale", hero.width / width);
