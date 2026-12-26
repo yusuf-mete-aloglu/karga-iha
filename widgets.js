@@ -64,6 +64,12 @@ document.querySelector("#next").onclick = () => movePair(1);
 
 const languageLink = document.querySelector(".lang-switch");
 languageLink.addEventListener("click", () => {
-  const section = [...document.querySelectorAll("main section[id]")].reverse().find(el => el.getBoundingClientRect().top <= 100);
-  languageLink.hash = section?.id || "ust";
+  const sections = [...document.querySelectorAll("main section[id]")];
+  const line = Math.max(innerHeight / 3, 100);
+  const target = sections.find(section => section.id === location.hash.slice(1));
+  const top = target?.getBoundingClientRect().top;
+  const current = top >= -100 && top <= innerHeight * .65 ? target :
+    sections.reverse().find(section => section.getBoundingClientRect().top <= line);
+  languageLink.hash = current?.id || "ust";
+  languageLink.search = location.search;
 });
