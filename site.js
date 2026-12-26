@@ -123,11 +123,87 @@ window.addEventListener("resize", scheduleScrollIndicators);
 stickyWorkflow.addEventListener("change", scheduleScrollIndicators);
 scheduleScrollIndicators();
 
+function playOpening() {
+  const root = document.documentElement;
+  if (!root.classList.contains("opening-pending")) return;
+  if (reducedMotion.matches) {
+    root.classList.remove("opening-pending");
+    return;
+  }
+  try {
+    sessionStorage.setItem("karga-dawn", "1");
+  } catch {
+    root.classList.remove("opening-pending");
+    return;
+  }
+
+  const opening = document.createElement("div");
+  opening.className = "flight-opening";
+  const scene = document.createElement("div");
+  scene.className = "flight-scene";
+  scene.setAttribute("aria-hidden", "true");
+  const mark = document.createElement("img");
+  mark.src = "assets/karga-acik.webp";
+  mark.alt = "";
+  mark.width = 1192;
+  mark.height = 525;
+  const name = document.createElement("strong");
+  name.textContent = "KARGA İHA";
+  const motto = document.createElement("p");
+  motto.textContent = document.querySelector(".hero h1").innerText.replace(/\s+/g, " ").trim();
+  scene.append(mark, name, motto);
+  const sky = document.createElement("div");
+  sky.className = "flight-sky";
+  opening.append(sky, scene);
+
+  function close() {
+    clearTimeout(timeout);
+    window.removeEventListener("resize", alignMark);
+    window.removeEventListener("scroll", close);
+    reducedMotion.removeEventListener("change", close);
+    root.classList.remove("opening-active");
+    document.removeEventListener("keydown", onKeyDown);
+    root.classList.remove("opening-pending");
+    opening.remove();
+  }
+  function onKeyDown(event) {
+    if (event.key === "Escape" || event.key === "Tab") close();
+  }
+  document.addEventListener("keydown", onKeyDown);
+  mark.addEventListener("animationend", close);
+  root.classList.add("opening-active");
+  root.classList.remove("opening-pending");
+  document.body.prepend(opening);
+
+  const heroMark = document.querySelector(".hero .plate img");
+  function alignMark() {
+    const stage = opening.getBoundingClientRect();
+    const hero = heroMark.getBoundingClientRect();
+    const width = mark.offsetWidth;
+    const height = mark.offsetHeight;
+    if (!width || !height) return;
+    const x = hero.left + hero.width / 2 - stage.left - mark.offsetLeft - width / 2;
+    const y = hero.top + hero.height / 2 - stage.top - mark.offsetTop - height / 2;
+    opening.style.setProperty("--mark-x", x + "px");
+    opening.style.setProperty("--mark-y", y + "px");
+    opening.style.setProperty("--mark-scale", hero.width / width);
+  }
+  alignMark();
+  // Fonts can change the height of the slogan and move the hero emblem.
+  document.fonts.ready.then(() => { if (opening.isConnected) alignMark(); });
+  window.addEventListener("resize", alignMark);
+  window.addEventListener("scroll", close, { passive:true });
+  reducedMotion.addEventListener("change", close);
+  const timeout = setTimeout(close, 3250);
+}
+
+playOpening();
+
 const emblemStage = document.querySelector(".horizon .plate");
 const emblemMotion = matchMedia("(prefers-reduced-motion: no-preference)");
 if (emblemStage) {
   emblemStage.addEventListener("pointermove", event => {
-    if (lightMotion || !emblemMotion.matches || event.pointerType !== "mouse") return;
+    if (document.documentElement.classList.contains("opening-active") || lightMotion || !emblemMotion.matches || event.pointerType !== "mouse") return;
     const rect = emblemStage.getBoundingClientRect();
     const x = (event.clientX - rect.left) / rect.width - .5;
     const y = (event.clientY - rect.top) / rect.height - .5;

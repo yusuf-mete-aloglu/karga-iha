@@ -5,7 +5,7 @@ body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.65 "Segoe UI"
 .wrap{width:min(1320px,89%);margin-inline:auto}
 a{color:inherit;text-decoration:none}
 a:focus-visible{outline:3px solid var(--accent);outline-offset:5px}
-a:hover{text-decoration:underline;text-underline-offset:5px}
+a:hover{text-decoration:none}
 .skip{position:fixed;top:-80px;left:15px;z-index:7;background:var(--surface);padding:10px}.skip:focus{top:12px}
 header{position:sticky;top:0;z-index:6;background:var(--paper);border-bottom:1px solid var(--line)}
 .bar,.brand,nav,.actions,figcaption,.foot{display:flex;align-items:center}
@@ -207,12 +207,7 @@ main section h2 { font-size: clamp(32px, 5.4vw, 72px); line-height: 1.02; }
 #calismalar {
   background: linear-gradient(to bottom, var(--surface) calc(100% - 54px), var(--paper));
 }
-.navy {
-  background:
-    linear-gradient(to bottom, var(--paper), transparent 56px),
-    linear-gradient(to top, #101929, transparent 48px),
-    radial-gradient(ellipse at 15% 30%, #203b5a, #101929 72%);
-}
+.navy { background:var(--paper); }
 .person .bio { padding-block: clamp(17px, 3.5vw, 45px); }
 #mentor { border-top: 1px solid var(--line); }
 .booking { border-radius: var(--section-radius); overflow: hidden; }
@@ -285,7 +280,7 @@ nav a[aria-current="location"] { color: var(--accent); }
   #ekip .person { min-height: 108px; }
   .hero figcaption { letter-spacing: .04em; }
 }
-header nav a[aria-current="location"]{color:var(--accent);text-decoration:underline;text-underline-offset:5px}
+header nav a[aria-current="location"]{color:var(--accent);text-decoration:none}
 
 .hero.horizon {
   grid-template-columns: minmax(0, 1fr);
@@ -383,14 +378,15 @@ header nav a[aria-current="location"]{color:var(--accent);text-decoration:underl
 #takvim .cal-live iframe { background: var(--calendar-surface); }
 
 .ivory-band {
-  --fade: clamp(80px, 11vw, 172px);
+  --fade: clamp(155px, 20vw, 320px);
   padding-block: var(--fade);
-  background: linear-gradient(to bottom,
-    var(--before), #78808a calc(var(--fade) * .52), #f4f1eb var(--fade),
-    #f4f1eb calc(100% - var(--fade)), #78808a calc(100% - var(--fade) * .52), var(--after));
+  background: linear-gradient(var(--before), #222e40 calc(.18 * var(--fade)),
+    #8593a4 calc(.5 * var(--fade)), #e4e5e4 calc(.84 * var(--fade)), #f4f1eb var(--fade),
+    #f4f1eb calc(100% - var(--fade)), #e4e5e4 calc(100% - .84 * var(--fade)),
+    #8593a4 calc(100% - .5 * var(--fade)), #222e40 calc(100% - .18 * var(--fade)), var(--after));
 }
 .ivory-about { --before: var(--paper); --after: var(--surface); }
-.ivory-team { --before: #101929; --after: var(--calendar-surface); }
+.ivory-team { --before: var(--paper); --after: var(--calendar-surface); }
 .ivory-team .bio h3 { color: var(--ink); font-weight: 600; }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -626,8 +622,7 @@ footer .foot a { font-size: clamp(18px, 2.4vw, 25px); font-weight: 600; }
 }
 
 .workflow-sliding li::before {
-  position: static;
-  margin-bottom: 12px;
+  content: none;
 }
 .workflow-sliding li strong { font-size: clamp(22px, 3.5vw, 42px); }
 @media (max-width: 650px) {
@@ -644,7 +639,7 @@ footer .foot a { font-size: clamp(18px, 2.4vw, 25px); font-weight: 600; }
 }
 .workflow.split > div > p { margin-inline: auto; }
 .workflow li { border-bottom: 2px solid var(--accent); }
-.workflow-sliding li::before { margin-inline: auto; }
+.workflow:not(.workflow-sliding) :is(li,ol)::before, .workflow ol::after { content:none }
 
 #calismalar .split {
   max-width: 1460px;
@@ -674,7 +669,7 @@ footer .foot a { font-size: clamp(18px, 2.4vw, 25px); font-weight: 600; }
 .workflow-sliding ol { padding-block: 12px 18px; }
 .workflow-sliding li {
   margin-inline: max(20px, calc((100% - 900px) / 2));
-  border-bottom: 3px solid var(--accent);
+  border-bottom: 2px solid var(--accent);
 }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .workflow-sliding li:hover { scale: 1.025; }
@@ -713,7 +708,7 @@ header .bar { display:flex; min-height:68px; padding:0; gap:clamp(16px,3vw,48px)
 header .brand { font-size:17px; white-space:nowrap }
 header nav { gap:clamp(16px,2vw,32px); font-size:14px }
 header nav a { padding-block:12px }
-header nav a[aria-current],header nav a:hover { color:var(--teal); text-underline-offset:7px }
+header nav a[aria-current],header nav a:hover { color:var(--teal); text-decoration:none }
 .languages { margin-left:auto; display:flex; align-items:center; font-size:13px; font-weight:600; color:var(--teal) }
 .languages .lang-switch { position:static; min-width:44px; min-height:44px; background:none; color:var(--ink); border:0; font:inherit }
 .languages span { border-right:1px solid var(--line); padding-right:10px }
@@ -745,8 +740,6 @@ body :focus-visible { outline:3px solid #ed914f; outline-offset:4px; box-shadow:
 }
 .hero.horizon::before { inset:0; background:radial-gradient(ellipse 48% 60% at 76% 50%,#234b72a8,transparent); mask-image:radial-gradient(ellipse 50% 50%,black 50%,transparent) }
 .hero.horizon .intro { text-align:left }
-.kicker { display:flex; align-items:center; gap:14px; color:var(--teal); text-transform:uppercase; font-weight:600; font-size:13px; letter-spacing:.16em; margin:0 0 24px }
-.kicker::before { content:""; width:34px; height:2px; background:currentColor }
 .hero.horizon h1 { font-size:clamp(42px,5vw,75px); letter-spacing:-.034em; line-height:1.12; max-width:none; text-wrap:balance }
 .hero.horizon h1 em { color:#edb087; font-weight:600 }
 .hero.horizon .plate { grid-area:1/2/3; display:grid; place-items:center; min-height:0; aspect-ratio:1.22; width:100%; isolation:isolate }
@@ -766,14 +759,11 @@ body :focus-visible { outline:3px solid #ed914f; outline-offset:4px; box-shadow:
   .hero.horizon .plate::before { inset:3% 21% }
   .hero.horizon .plate::after { inset:10% 25% }
   .hero.horizon::before { background:radial-gradient(ellipse 70% 38% at 50% 60%,#234b72a8,transparent) }
-  .hero.horizon .hero-actions,.kicker { justify-content:center }
+  .hero.horizon .hero-actions { justify-content:center }
   .hero-actions .btn { font-size:14px; padding:12px 15px }
 }
 h2 { letter-spacing:-.025em; font-size:clamp(32px,4vw,58px) }
-.ivory-band {
-  --fade:clamp(135px,17vw,260px);
-  background:linear-gradient(var(--before),#364f69 calc(.32 * var(--fade)),#d1dce2 calc(.78 * var(--fade)),#f4f1eb var(--fade),#f4f1eb calc(100% - var(--fade)),#d1dce2 calc(100% - .78 * var(--fade)),#364f69 calc(100% - .32 * var(--fade)),var(--after));
-}
+
 .project { display:block; border-left:4px solid var(--teal) }
 .project-copy p { max-width:68ch }
 .work-card,.project,.person { border-radius:16px }
@@ -782,4 +772,117 @@ h2 { letter-spacing:-.025em; font-size:clamp(32px,4vw,58px) }
 @media(prefers-reduced-motion:reduce) {
   html { scroll-behavior:auto }
   *,*::before,*::after { animation:none!important; transition:none!important }
+}
+
+.workflow li.is-current { border-color:var(--line); border-bottom-color:var(--accent) }
+.workflow-sliding li { display:flex; flex-direction:column; justify-content:center; background:var(--surface); min-height:clamp(190px,28svh,280px) }
+header nav a { border-radius:8px; padding-inline:6px }
+header nav a:is(:hover,[aria-current]) { background:#74ded012 }
+header .apply,.hero-actions .btn,.brochure {
+  cursor:pointer; box-shadow:0 3px 0 #020a1355, inset 0 1px #ffffff30;
+  transition:background-color .18s, box-shadow .18s, translate .18s;
+}
+.brochure { padding:8px 18px; background:var(--panel); border:1px solid var(--line); border-radius:9px }
+.hero-actions .btn:not(.apply) { background:#1d2e43 }
+.hero-actions .btn:not(.apply):hover { background:#29435b }
+:is(header .apply,.hero-actions .btn,.brochure):hover {
+  translate:0 -2px; box-shadow:0 6px 16px #03091238, inset 0 1px #ffffff40;
+}
+:is(header .apply,.hero-actions .btn,.brochure):active { translate:0 1px; box-shadow:none }
+.opening-active .plate img { visibility:hidden }
+@media (prefers-reduced-motion: no-preference) {
+  .flight-opening {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    isolation: isolate;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .flight-sky {
+    position:absolute;
+    inset:0;
+    z-index:-1;
+    isolation:isolate;
+    background:#060911;
+    animation: flight-open 3000ms cubic-bezier(.66,0,.24,1) both;
+  }
+  .flight-sky::before, .flight-sky::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    pointer-events: none;
+  }
+  .flight-sky::before {
+    inset: -30%;
+    background:
+      linear-gradient(to bottom, transparent 36%, #101a2b 66%, #060911 88%),
+      radial-gradient(ellipse at 50% 45%, #ab7252 0%, #486078 12%, #1b304f 27%, #060911 63%);
+    animation: flight-dawn 2100ms ease-out both;
+  }
+  .flight-sky::after {
+    inset: 49% 0 auto;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #b77655 34%, #fff0d0 50%, #b77655 66%, transparent);
+    box-shadow: 0 0 26px 3px #e9a27777;
+    animation: flight-horizon 1700ms cubic-bezier(.2,.72,.25,1) both;
+  }
+  .flight-scene {
+    width: min(91vw, 840px);
+    display: grid;
+    justify-items: center;
+    text-align: center;
+  }
+  .flight-scene img {
+    width: min(73vw, 650px, 90svh);
+    height: auto;
+    animation: flight-mark 3000ms cubic-bezier(.2,.75,.2,1) both;
+  }
+  .flight-scene strong {
+    margin-top: clamp(24px, 4.5vh, 52px);
+    color: #f5f4f1;
+    font-size: clamp(26px, 6vw, 78px);
+    line-height: 1.1;
+    letter-spacing: .16em;
+    text-indent: .16em;
+    animation: flight-title 2080ms cubic-bezier(.2,.75,.2,1) both;
+  }
+  .flight-scene p {
+    margin: 10px 0 0;
+    color: #e8c6aa;
+    font-size: clamp(13px, 2vw, 20px);
+    animation: flight-motto 2150ms ease-out both;
+  }
+}
+@media (prefers-reduced-motion: reduce) { .flight-opening { display: none; } }
+@keyframes flight-open {
+  0%, 68% { opacity: 1; }
+  100% { opacity: 0; }
+}
+@keyframes flight-dawn {
+  0% { opacity: 0; transform: scale(.45); }
+  50% { opacity: .88; }
+  100% { opacity: .55; transform: scale(1.25); }
+}
+@keyframes flight-horizon {
+  0% { opacity: 0; transform: scaleX(.02); }
+  32%, 55% { opacity: .9; }
+  100% { opacity: .18; transform: scaleX(1); }
+}
+@keyframes flight-mark {
+  0%, 23% { opacity: 0; transform: translateY(28px) scale(.8); }
+  52%, 68% { opacity: 1; transform: translate(0, 0) scale(1); }
+  100% { opacity: 1; transform: translate(var(--mark-x, 0px), var(--mark-y, 0px)) scale(var(--mark-scale, 1)); }
+}
+@keyframes flight-title {
+  0%, 47% { opacity: 0; transform: translateY(16px); }
+  78%, 91% { opacity: 1; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(0); }
+}
+@keyframes flight-motto {
+  0%, 65% { opacity: 0; transform: translateY(8px); }
+  90%, 94% { opacity: 1; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(0); }
 }
