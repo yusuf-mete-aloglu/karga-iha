@@ -26,7 +26,7 @@ function showPublicCalendar(address) {
 showPublicCalendar(window.kargaTakvimAdresi);
 
 const lightMotion = document.documentElement.classList.contains("motion-light");
-if (!lightMotion && !matchMedia("(prefers-reduced-motion: reduce)").matches && window.Lenis) {
+if (!lightMotion && !matchMedia("(prefers-reduced-motion: reduce)").matches && window.Lenis && window.ResizeObserver) {
   new window.Lenis({
     autoRaf: true,
     smoothWheel: true,
