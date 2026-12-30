@@ -40,7 +40,7 @@ if (!lightMotion && !matchMedia("(prefers-reduced-motion: reduce)").matches && w
 }
 
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
-if (!lightMotion && !reducedMotion.matches && "IntersectionObserver" in window) {
+if (!lightMotion && !reducedMotion.matches && Element.prototype.animate && "IntersectionObserver" in window) {
   const played = new WeakSet();
   const reveals = new IntersectionObserver(entries => {
     let index = 0;
@@ -130,13 +130,22 @@ function scheduleScrollIndicators() {
 
 window.addEventListener("scroll", scheduleScrollIndicators, { passive: true });
 window.addEventListener("resize", scheduleScrollIndicators);
-stickyWorkflow.addEventListener("change", scheduleScrollIndicators);
+function watchMedia(query, handler) {
+  if (query.addEventListener) {
+    query.addEventListener("change", handler);
+    return () => query.removeEventListener("change", handler);
+  }
+  query.addListener(handler);
+  return () => query.removeListener(handler);
+}
+
+watchMedia(stickyWorkflow, scheduleScrollIndicators);
 scheduleScrollIndicators();
 
 function playOpening() {
   const root = document.documentElement;
   if (!root.classList.contains("opening-pending")) return;
-  if (reducedMotion.matches) {
+  if (reducedMotion.matches || !Element.prototype.animate) {
     root.classList.remove("opening-pending");
     return;
   }
@@ -185,14 +194,14 @@ function playOpening() {
     opening.remove();
     root.classList.remove("opening-active");
     document.removeEventListener("keydown", onKeyDown);
-    reducedMotion.removeEventListener("change", close);
+    stopWatchingMotion();
   }
   function onKeyDown(event) {
     if (event.key === "Escape" || event.key === "Tab") close();
   }
   flight.onfinish = close;
   document.addEventListener("keydown", onKeyDown);
-  reducedMotion.addEventListener("change", close);
+  const stopWatchingMotion = watchMedia(reducedMotion, close);
 }
 
 playOpening();
@@ -219,7 +228,7 @@ if (emblemStage) {
   }
   emblemStage.addEventListener("pointerleave", resetEmblem);
   emblemStage.addEventListener("pointercancel", resetEmblem);
-  emblemMotion.addEventListener("change", resetEmblem);
+  watchMedia(emblemMotion, resetEmblem);
 }
 const toggle = document.querySelector(".toggle");
 const navigation = document.getElementById("navigation");
@@ -239,4 +248,4 @@ document.addEventListener("keydown", event => {
     toggle.focus();
   }
 });
-matchMedia("(max-width: 1000px)").addEventListener("change", () => setMenu(false));
+watchMedia(matchMedia("(max-width: 1000px)"), () => setMenu(false));

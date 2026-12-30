@@ -29,6 +29,10 @@ function movePair(direction) {
   let from = people.scrollLeft;
   let to = pairOffset(destinationPair);
 
+  if (!track.animate) {
+    people.scrollLeft = to;
+    return;
+  }
   people.classList.add("sliding");
   if (nextPair !== destinationPair) {
     const index = destinationPair * 2;
